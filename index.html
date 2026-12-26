@@ -1,5 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Oil Paint Color Direction Lab</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:#20272b;background:#f4f3ee}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1050px;margin:auto}h1{margin-bottom:5px}p{line-height:1.5}.muted{color:#58636b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #ddd;border-radius:14px;padding:20px;box-shadow:0 2px 10px #00000008}label{display:block;margin:12px 0 5px;font-weight:600}input,select{width:100%;padding:10px;border:1px solid #bbc3c6;border-radius:8px;font-size:16px}.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.swatch{height:80px;border-radius:9px;border:1px solid #bbb;margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metric{background:#eef2f0;border-radius:10px;padding:14px}.metric strong{display:block;font-size:22px}canvas{width:100%;height:auto;border:1px solid #ddd;border-radius:12px;background:#fafafa}.wide{margin-top:16px}.hint{border-left:4px solid #357b70;padding:12px 16px;background:#eff7f3;border-radius:6px}.warning{border-left:4px solid #b88737;padding:12px 16px;background:#fff8e9;border-radius:6px}button{background:#245f55;color:white;border:0;border-radius:8px;padding:12px 16px;font-size:15px;cursor:pointer}ul{line-height:1.65}footer{font-size:13px;color:#58636b;margin:24px 0}@media(max-width:680px){body{padding:12px}.grid,.metrics{grid-template-columns:1fr}.triplet{gap:6px}.card{padding:15px}}</style><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Oil Paint Color Direction Lab</title>
+<meta name="theme-color" content="#245f55"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Paint Calibration"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"/><style>:root{font-family:system-ui,-apple-system,sans-serif;color:#20272b;background:#f4f3ee}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1050px;margin:auto}h1{margin-bottom:5px}p{line-height:1.5}.muted{color:#58636b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #ddd;border-radius:14px;padding:20px;box-shadow:0 2px 10px #00000008}label{display:block;margin:12px 0 5px;font-weight:600}input,select{width:100%;padding:10px;border:1px solid #bbc3c6;border-radius:8px;font-size:16px}.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.swatch{height:80px;border-radius:9px;border:1px solid #bbb;margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metric{background:#eef2f0;border-radius:10px;padding:14px}.metric strong{display:block;font-size:22px}canvas{width:100%;height:auto;border:1px solid #ddd;border-radius:12px;background:#fafafa}.wide{margin-top:16px}.hint{border-left:4px solid #357b70;padding:12px 16px;background:#eff7f3;border-radius:6px}.warning{border-left:4px solid #b88737;padding:12px 16px;background:#fff8e9;border-radius:6px}button{background:#245f55;color:white;border:0;border-radius:8px;padding:12px 16px;font-size:15px;cursor:pointer}ul{line-height:1.65}footer{font-size:13px;color:#58636b;margin:24px 0}@media(max-width:680px){body{padding:12px}.grid,.metrics{grid-template-columns:1fr}.triplet{gap:6px}.card{padding:15px}}</style><style>
 .camera-card{margin-top:18px}.camera-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,1fr);gap:18px;align-items:start}.camera-frame{position:relative;overflow:hidden;border-radius:12px;background:#17262a;aspect-ratio:4/3}.camera-frame video{display:block;width:100%;height:100%;object-fit:cover}.camera-crosshair{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #111,0 0 8px #111;pointer-events:none}.camera-crosshair:before,.camera-crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #111}.camera-crosshair:before{width:2px;height:76px;left:24px;top:-13px}.camera-crosshair:after{height:2px;width:76px;left:-13px;top:24px}.camera-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.camera-actions button{flex:1 1 125px}.camera-actions button:disabled{opacity:.45;cursor:not-allowed}.camera-result{background:#eef2f0;border-radius:10px;padding:15px}.camera-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.camera-number{background:#fff;border-radius:8px;padding:10px 5px;text-align:center}.camera-number strong{display:block;font-size:clamp(17px,2.5vw,24px);font-variant-numeric:tabular-nums}.camera-number span{font-size:13px;color:#58636b}.camera-preview{height:44px;border:1px solid #aeb8b5;border-radius:7px;margin:8px 0}.camera-status{min-height:2em}.camera-option{display:flex;align-items:center;gap:8px;margin:12px 0}.camera-option input{width:auto}.camera-option label{margin:0;font-weight:400}.camera-card select{max-width:100%}.camera-note{font-size:13px}.camera-result button{width:100%;margin-top:7px}.camera-result button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:740px){.camera-layout{grid-template-columns:1fr}.camera-actions button{flex:1 1 130px}}
 
 .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -13,14 +20,24 @@
 .white-cal{margin-top:16px;padding:14px;background:#f3f6f4;border:1px solid #c9d5d0;border-radius:10px}
 .white-cal h3{margin:0 0 8px}.white-cal .camera-actions{margin-top:8px}.white-cal .triplet{grid-template-columns:repeat(2,minmax(0,1fr))}
 .white-cal .cal-result{font-variant-numeric:tabular-nums;margin:8px 0;padding:10px;background:white;border-radius:8px}
-.frozen-view{position:relative;margin-top:12px;line-height:0}.frozen-view[hidden]{display:none}.frozen-view canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair;border:0;border-radius:8px}
-.frozen-marker{position:absolute;width:24px;height:24px;border:2px solid white;box-shadow:0 0 0 1px black;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
-</style></head><body><main><h1>Oil Paint Color Direction Lab</h1><p class="muted">Enter the CIELAB values shown in Color Study for your target and your actual paint mixture. See the direction of correction, then explore practical pigment adjustments.</p><section aria-labelledby="cameraTitle" class="card camera-card"><h2 id="cameraTitle">Live camera · Lab color meter</h2><p class="muted">Aim the crosshair at your paint or target. Lab values update live; capture a reading to send it into the comparison below.</p><div class="camera-layout"><div><div class="camera-frame"><video aria-label="Live camera view with centered color sampling crosshair" autoplay="" id="cameraVideo" muted="" playsinline=""></video><div aria-hidden="true" class="camera-crosshair"></div></div><div class="camera-actions"><button id="cameraStart" type="button">Start camera</button><button disabled="" id="cameraStop" type="button">Stop camera</button><button disabled="" id="cameraCapture" type="button">Capture reading</button></div><p class="muted camera-status" id="cameraStatus" role="status">Camera is off. Press Start camera to request access.</p><div class="camera-option"><input id="cameraLock" type="checkbox"/><label for="cameraLock">Lock exposure and white balance when supported</label></div><label for="cameraSample">Crosshair sample diameter: <output id="cameraSampleText">25</output> pixels</label><input id="cameraSample" max="75" min="5" step="2" type="range" value="25"/><p class="muted camera-note">The sample averages a circular area at the center of the camera image. Hold the phone steady and use consistent, diffuse lighting.</p></div><div class="camera-result"><strong id="cameraReadingTitle">Live reading</strong><div class="camera-numbers"><div class="camera-number"><span>L*</span><strong id="cameraL">—</strong></div><div class="camera-number"><span>a*</span><strong id="cameraA">—</strong></div><div class="camera-number"><span>b*</span><strong id="cameraB">—</strong></div></div><div aria-label="Measured color preview" class="camera-preview" id="cameraSwatch"></div><p class="muted camera-note" id="cameraRgb">RGB: —</p><button disabled="" id="cameraToMixed" type="button">Use as Mixed Color</button><button disabled="" id="cameraToPalette" type="button">Use As Palette Color</button><button disabled="" id="cameraToMatch" type="button">Use as Match Color</button><p id="cameraLockStatus" class="muted camera-note" role="status">Camera lock not yet checked.</p><p class="muted camera-note">These are estimated CIELAB D50 values converted from camera RGB—not calibrated colorimeter readings. Camera processing and illumination can change the result.</p></div></div>
+.frozen-view{position:relative;margin-top:12px;line-height:0;overflow:hidden;border-radius:8px;background:#17262a}.frozen-view[hidden],#calFrozenControls[hidden]{display:none}
+.frozen-view canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;border:0;border-radius:8px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.frozen-view canvas:active{cursor:grabbing}
+.frozen-marker{position:absolute;left:50%;top:50%;width:44px;height:44px;border:2px solid white;box-shadow:0 0 0 1px #111,0 0 5px #111;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.frozen-marker:before,.frozen-marker:after{content:"";position:absolute;background:white;box-shadow:0 0 0 1px #111;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+.frozen-marker:before{width:2px;height:62px}.frozen-marker:after{height:2px;width:62px}
+.frozen-readout{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;background:white;border-radius:8px;padding:10px;margin:10px 0;line-height:1.5}
+.frozen-zoom{display:flex;align-items:center;gap:8px}.frozen-zoom input{flex:1;min-width:0;padding:0}.frozen-zoom button{padding:10px 12px}
+#calFrozenControls label{margin-top:8px}
+</style></head><body><main><h1>Oil Paint Color Direction Lab</h1><p id="pwaOfflineStatus" class="muted camera-note" role="status">Preparing offline access…</p><p class="muted">Enter the CIELAB values shown in Color Study for your target and your actual paint mixture. See the direction of correction, then explore practical pigment adjustments.</p><section aria-labelledby="cameraTitle" class="card camera-card"><h2 id="cameraTitle">Live camera · Lab color meter</h2><p class="muted">Aim the crosshair at your paint or target. Lab values update live; capture a reading to send it into the comparison below.</p><div class="camera-layout"><div><div class="camera-frame"><video aria-label="Live camera view with centered color sampling crosshair" autoplay="" id="cameraVideo" muted="" playsinline=""></video><div aria-hidden="true" class="camera-crosshair"></div></div><div class="camera-actions"><button id="cameraStart" type="button">Start camera</button><button disabled="" id="cameraStop" type="button">Stop camera</button><button disabled="" id="cameraCapture" type="button">Capture reading</button></div><p class="muted camera-status" id="cameraStatus" role="status">Camera is off. Press Start camera to request access.</p><div class="camera-option"><input id="cameraLock" type="checkbox"/><label for="cameraLock">Lock exposure and white balance when supported</label></div><label for="cameraSample">Crosshair sample diameter: <output id="cameraSampleText">25</output> pixels</label><input id="cameraSample" max="75" min="5" step="2" type="range" value="25"/><p class="muted camera-note">The sample averages a circular area at the center of the camera image. Hold the phone steady and use consistent, diffuse lighting.</p></div><div class="camera-result"><strong id="cameraReadingTitle">Live reading</strong><div class="camera-numbers"><div class="camera-number"><span>L*</span><strong id="cameraL">—</strong></div><div class="camera-number"><span>a*</span><strong id="cameraA">—</strong></div><div class="camera-number"><span>b*</span><strong id="cameraB">—</strong></div></div><div aria-label="Measured color preview" class="camera-preview" id="cameraSwatch"></div><p class="muted camera-note" id="cameraRgb">RGB: —</p><button disabled="" id="cameraToMixed" type="button">Use as Mixed Color</button><button disabled="" id="cameraToPalette" type="button">Use As Palette Color</button><button disabled="" id="cameraToMatch" type="button">Use as Match Color</button><p id="cameraLockStatus" class="muted camera-note" role="status">Camera lock not yet checked.</p><p class="muted camera-note">These are estimated CIELAB D50 values converted from camera RGB—not calibrated colorimeter readings. Camera processing and illumination can change the result.</p></div></div>
 <section class="white-cal" aria-labelledby="whiteCalTitle"><h3 id="whiteCalTitle">White paint calibration · palette to canvas</h3>
-<p class="muted camera-note">Use the same opaque white paint at both locations. Keep lighting, exposure and angle consistent. For best results, include a white dab beside the test paint in each frame, freeze it, then tap each patch separately.</p>
+<p class="muted camera-note">Use the same opaque white paint at both locations. Keep lighting, exposure and angle consistent. For best results, include a white dab beside the test paint in each frame, freeze it, then move each patch beneath the stationary crosshair.</p>
 <div class="camera-actions"><button id="calFreeze" type="button" disabled>Freeze camera frame</button></div>
-<div class="frozen-view" id="calFrozenView" hidden><canvas id="calFrozenCanvas" aria-label="Frozen camera image: tap a paint or white sample"></canvas><span class="frozen-marker" id="calMarker" aria-hidden="true"></span></div>
-<p id="calFrozenHint" class="muted camera-note" hidden>Tap the center of the white or colored paint in this frozen image. The Lab reading above updates from the selected spot.</p>
+<div class="frozen-view" id="calFrozenView" hidden><canvas id="calFrozenCanvas" width="800" height="600" tabindex="0" aria-label="Frozen image. Drag the photograph beneath the stationary crosshair; pinch or use the zoom slider. Arrow keys also move the image."></canvas><span class="frozen-marker" id="calMarker" aria-hidden="true"></span></div>
+<p id="calFrozenHint" class="muted camera-note" hidden>Drag the photograph under the fixed crosshair. Pinch to zoom or use the zoom slider. The reading updates as you move the image.</p>
+<div id="calFrozenControls" hidden><div id="calFrozenReadout" class="frozen-readout">L* — · a* — · b* —</div>
+<label for="calZoom">Zoom: <output id="calZoomText">1.0×</output></label><div class="frozen-zoom"><input id="calZoom" type="range" min="1" max="8" step="0.1" value="1" aria-label="Frozen image zoom"/><button id="calResetView" type="button">Reset view</button></div>
+<div class="camera-actions"><button id="calCaptureCenter" type="button">Capture centered reading</button></div></div>
+<canvas hidden id="calFrozenSource" width="1" height="1"></canvas>
 <div class="triplet">
 <div><label for="calPaletteL">Palette white L*</label><input id="calPaletteL" type="number" min="1" max="100" step="0.01" inputmode="decimal" placeholder="Not set"/></div>
 <div><label for="calCanvasL">Canvas white L*</label><input id="calCanvasL" type="number" min="1" max="100" step="0.01" inputmode="decimal" placeholder="Not set"/></div>
@@ -144,7 +161,15 @@ function calCorrectL(L,paletteWhite,canvasWhite){
 (()=>{
  const video=$('cameraVideo'),canvas=$('cameraSampler'),ctx=canvas.getContext('2d',{willReadFrequently:true});
  let stream=null,frame=0,lastTime=0,live=null,captured=null,active=false,frozen=false,frozenPoint={x:.5,y:.5};
- const frozenCanvas=$('calFrozenCanvas'),frozenCtx=frozenCanvas.getContext('2d',{willReadFrequently:true});
+ const frozenCanvas=$('calFrozenSource'),frozenCtx=frozenCanvas.getContext('2d',{willReadFrequently:true});
+ const viewport=$('calFrozenCanvas'),viewportCtx=viewport.getContext('2d');
+ let frozenZoom=1;const frozenPointers=new Map();
+ const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
+ const viewScale=()=>Math.min(viewport.width/frozenCanvas.width,viewport.height/frozenCanvas.height)*frozenZoom;
+ function viewPoint(e){const r=viewport.getBoundingClientRect();return {x:(e.clientX-r.left)*viewport.width/r.width,y:(e.clientY-r.top)*viewport.height/r.height};}
+ function gesture(){const pts=[...frozenPointers.values()];if(!pts.length)return null;if(pts.length===1)return {x:pts[0].x,y:pts[0].y,d:0};const [a,b]=pts;return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
+ function setFrozenZoom(z){frozenZoom=clamp(z,1,8);$('calZoom').value=frozenZoom.toFixed(1);$('calZoomText').textContent=frozenZoom.toFixed(1)+'×';}
+ function paintFrozen(){if(!frozen)return;const w=frozenCanvas.width,h=frozenCanvas.height,k=viewScale();viewportCtx.fillStyle='#17262a';viewportCtx.fillRect(0,0,viewport.width,viewport.height);viewportCtx.drawImage(frozenCanvas,viewport.width/2-frozenPoint.x*w*k,viewport.height/2-frozenPoint.y*h*k,w*k,h*k);}
  const lockStatus=message=>$('cameraLockStatus').textContent=message;
  const whiteFlags={calPaletteL:'',calCanvasL:''};
  function readWhite(id){const value=$(id).value.trim();return value===''?NaN:Number(value);}
@@ -172,17 +197,18 @@ function calCorrectL(L,paletteWhite,canvasWhite){
   $('calSetCanvas').disabled=!(frozen?captured:active&&live);
  }
  function resetFrozen(){
-  frozen=false;$('calFrozenView').hidden=true;$('calFrozenHint').hidden=true;
+  frozen=false;frozenPointers.clear();$('calFrozenView').hidden=true;$('calFrozenHint').hidden=true;$('calFrozenControls').hidden=true;
   $('calFreeze').textContent='Freeze camera frame';
  }
  function selectFrozen(x,y){
   if(!frozen)return;
   const w=frozenCanvas.width,h=frozenCanvas.height;
-  frozenPoint={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};
-  const rgb=sampleAt(frozenCanvas,w,h,frozenPoint.x*w,frozenPoint.y*h);
-  if(!rgb)return;
-  $('calMarker').style.left=(frozenPoint.x*100)+'%';$('calMarker').style.top=(frozenPoint.y*100)+'%';
-  captured=rgb;showReading(captured);$('cameraReadingTitle').textContent='Frozen frame · selected reading';setButtons();
+  const side=Math.max(1,Math.ceil(Math.min(Number($('cameraSample').value),w,h)));
+  frozenPoint={x:clamp(x,side/2/w,1-side/2/w),y:clamp(y,side/2/h,1-side/2/h)};
+  paintFrozen();const rgb=sampleAt(frozenCanvas,w,h,frozenPoint.x*w,frozenPoint.y*h);
+  if(!rgb)return;captured=rgb;showReading(captured);const lab=rgb2lab(...rgb);
+  $('calFrozenReadout').textContent='L* '+fmt(lab[0])+'  ·  a* '+fmt(lab[1])+'  ·  b* '+fmt(lab[2]);
+  $('cameraReadingTitle').textContent='Frozen frame · centered reading';setButtons();
  }
  function setWhite(id){
   if(!frozen&&active)sample();
@@ -283,10 +309,22 @@ function calCorrectL(L,paletteWhite,canvasWhite){
   if(frozen){resetFrozen();captured=null;live=null;if(active){sample();$('cameraReadingTitle').textContent='Live reading';status('Live camera resumed.');}else{$('cameraReadingTitle').textContent='Camera off';status('Start the camera to make another reading.');}if(live)showReading(live);else{['cameraL','cameraA','cameraB'].forEach(id=>$(id).textContent='—');$('cameraRgb').textContent='RGB: —';$('cameraSwatch').style.background='';}setButtons();return;}
   if(!active||video.readyState<2||!video.videoWidth)return;
   frozenCanvas.width=video.videoWidth;frozenCanvas.height=video.videoHeight;
-  frozenCtx.drawImage(video,0,0);frozen=true;$('calFrozenView').hidden=false;$('calFrozenHint').hidden=false;
-  $('calFreeze').textContent='Resume live camera';selectFrozen(.5,.5);status('Frame frozen. Tap a white or paint patch in the image.');
+  frozenCtx.drawImage(video,0,0);frozen=true;frozenPointers.clear();setFrozenZoom(1);$('calFrozenView').hidden=false;$('calFrozenHint').hidden=false;$('calFrozenControls').hidden=false;
+  $('calFreeze').textContent='Resume live camera';selectFrozen(.5,.5);status('Frame frozen. Drag the photograph beneath the stationary crosshair.');
  });
- frozenCanvas.addEventListener('click',e=>{const r=frozenCanvas.getBoundingClientRect();if(r.width&&r.height)selectFrozen((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);});
+ viewport.addEventListener('pointerdown',e=>{if(!frozen||frozenPointers.size>=2)return;e.preventDefault();frozenPointers.set(e.pointerId,viewPoint(e));try{viewport.setPointerCapture(e.pointerId);}catch(_){}});
+ viewport.addEventListener('pointermove',e=>{
+  if(!frozen||!frozenPointers.has(e.pointerId))return;e.preventDefault();const before=gesture();
+  frozenPointers.set(e.pointerId,viewPoint(e));const after=gesture();if(!before||!after)return;
+  if(before.d>0&&after.d>0)setFrozenZoom(frozenZoom*after.d/before.d);
+  const k=viewScale();selectFrozen(frozenPoint.x-(after.x-before.x)/(frozenCanvas.width*k),frozenPoint.y-(after.y-before.y)/(frozenCanvas.height*k));
+ });
+ const endPointer=e=>{frozenPointers.delete(e.pointerId);};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(type=>viewport.addEventListener(type,endPointer));
+ viewport.addEventListener('keydown',e=>{if(!frozen)return;const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();const k=viewScale(),step=e.shiftKey?30:8;selectFrozen(frozenPoint.x+delta[0]*step/(frozenCanvas.width*k),frozenPoint.y+delta[1]*step/(frozenCanvas.height*k));});
+ $('calZoom').addEventListener('input',()=>{if(frozen){setFrozenZoom(Number($('calZoom').value));selectFrozen(frozenPoint.x,frozenPoint.y);}});
+ $('calResetView').addEventListener('click',()=>{if(frozen){setFrozenZoom(1);selectFrozen(.5,.5);}});
+ $('calCaptureCenter').addEventListener('click',()=>{if(frozen&&captured){$('cameraReadingTitle').textContent='Captured centered reading';status('Centered reading captured. Use any color transfer or white calibration button.');$('calFrozenReadout').textContent='Captured · '+$('calFrozenReadout').textContent.replace(/^Captured · /,'');setButtons();}});
  $('calSetPalette').addEventListener('click',()=>setWhite('calPaletteL'));
  $('calSetCanvas').addEventListener('click',()=>setWhite('calCanvasL'));
  ['calPaletteL','calCanvasL'].forEach(id=>$(id).addEventListener('input',()=>{whiteFlags[id]='';updateCalibration();}));
@@ -303,5 +341,18 @@ function calCorrectL(L,paletteWhite,canvasWhite){
  $('cameraToMatch').addEventListener('click',()=>transfer('t'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stop();status('Camera stopped when the page was hidden. Restart it when ready.');}});
  window.addEventListener('pagehide',stop);setButtons();
+})();
+</script>
+<script>
+(()=>{
+ const status=document.getElementById('pwaOfflineStatus');
+ if(!('serviceWorker' in navigator)){status.textContent='Offline installation unavailable here. Open the HTTPS site in Safari.';return;}
+ let ready=false;
+ function update(){if(ready)status.textContent=navigator.serviceWorker.controller?'Offline-ready · camera access may still require permission.':'Offline files cached. Reopen or refresh once before going offline.';}
+ navigator.serviceWorker.addEventListener('controllerchange',update);
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
+  if(reg.installing){reg.installing.addEventListener('statechange',()=>{if(reg.installing?.state==='redundant'&&!ready)status.textContent='Offline setup did not complete. Reopen the site while connected.';});}
+  return navigator.serviceWorker.ready;
+ }).then(()=>{ready=true;update();}).catch(()=>{status.textContent='Offline setup could not complete. Reopen the HTTPS site while connected.';});
 })();
 </script></body></html>
