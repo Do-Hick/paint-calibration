@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Oil Paint Color Direction Lab</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:#20272b;background:#f4f3ee}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1050px;margin:auto}h1{margin-bottom:5px}p{line-height:1.5}.muted{color:#58636b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #ddd;border-radius:14px;padding:20px;box-shadow:0 2px 10px #00000008}label{display:block;margin:12px 0 5px;font-weight:600}input,select{width:100%;padding:10px;border:1px solid #bbc3c6;border-radius:8px;font-size:16px}.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.swatch{height:80px;border-radius:9px;border:1px solid #bbb;margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metric{background:#eef2f0;border-radius:10px;padding:14px}.metric strong{display:block;font-size:22px}canvas{width:100%;height:auto;border:1px solid #ddd;border-radius:12px;background:#fafafa}.wide{margin-top:16px}.hint{border-left:4px solid #357b70;padding:12px 16px;background:#eff7f3;border-radius:6px}.warning{border-left:4px solid #b88737;padding:12px 16px;background:#fff8e9;border-radius:6px}button{background:#245f55;color:white;border:0;border-radius:8px;padding:12px 16px;font-size:15px;cursor:pointer}ul{line-height:1.65}footer{font-size:13px;color:#58636b;margin:24px 0}@media(max-width:680px){body{padding:12px}.grid,.metrics{grid-template-columns:1fr}.triplet{gap:6px}.card{padding:15px}}</style><style>
+.camera-card{margin-top:18px}.camera-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,1fr);gap:18px;align-items:start}.camera-frame{position:relative;overflow:hidden;border-radius:12px;background:#17262a;aspect-ratio:4/3}.camera-frame video{display:block;width:100%;height:100%;object-fit:cover}.camera-crosshair{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #111,0 0 8px #111;pointer-events:none}.camera-crosshair:before,.camera-crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #111}.camera-crosshair:before{width:2px;height:76px;left:24px;top:-13px}.camera-crosshair:after{height:2px;width:76px;left:-13px;top:24px}.camera-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.camera-actions button{flex:1 1 125px}.camera-actions button:disabled{opacity:.45;cursor:not-allowed}.camera-result{background:#eef2f0;border-radius:10px;padding:15px}.camera-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.camera-number{background:#fff;border-radius:8px;padding:10px 5px;text-align:center}.camera-number strong{display:block;font-size:clamp(17px,2.5vw,24px);font-variant-numeric:tabular-nums}.camera-number span{font-size:13px;color:#58636b}.camera-preview{height:44px;border:1px solid #aeb8b5;border-radius:7px;margin:8px 0}.camera-status{min-height:2em}.camera-option{display:flex;align-items:center;gap:8px;margin:12px 0}.camera-option input{width:auto}.camera-option label{margin:0;font-weight:400}.camera-card select{max-width:100%}.camera-note{font-size:13px}.camera-result button{width:100%;margin-top:7px}.camera-result button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:740px){.camera-layout{grid-template-columns:1fr}.camera-actions button{flex:1 1 130px}}
+
+.color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.color-grid .triplet{grid-template-columns:repeat(3,minmax(0,1fr))}
+.color-grid .swatch{min-height:80px}
+#ps:empty{background:repeating-linear-gradient(135deg,#f2f4f2 0,#f2f4f2 8px,#e7ebe8 8px,#e7ebe8 16px)}
+#paletteStatus{margin-bottom:0;font-size:13px}
+.map-card canvas{display:block;max-width:540px;margin-inline:auto}
+@media(max-width:920px){.color-grid{grid-template-columns:1fr}}
+</style><style>
+.white-cal{margin-top:16px;padding:14px;background:#f3f6f4;border:1px solid #c9d5d0;border-radius:10px}
+.white-cal h3{margin:0 0 8px}.white-cal .camera-actions{margin-top:8px}.white-cal .triplet{grid-template-columns:repeat(2,minmax(0,1fr))}
+.white-cal .cal-result{font-variant-numeric:tabular-nums;margin:8px 0;padding:10px;background:white;border-radius:8px}
+.frozen-view{position:relative;margin-top:12px;line-height:0}.frozen-view[hidden]{display:none}.frozen-view canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair;border:0;border-radius:8px}
+.frozen-marker{position:absolute;width:24px;height:24px;border:2px solid white;box-shadow:0 0 0 1px black;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+</style></head><body><main><h1>Oil Paint Color Direction Lab</h1><p class="muted">Enter the CIELAB values shown in Color Study for your target and your actual paint mixture. See the direction of correction, then explore practical pigment adjustments.</p><section aria-labelledby="cameraTitle" class="card camera-card"><h2 id="cameraTitle">Live camera · Lab color meter</h2><p class="muted">Aim the crosshair at your paint or target. Lab values update live; capture a reading to send it into the comparison below.</p><div class="camera-layout"><div><div class="camera-frame"><video aria-label="Live camera view with centered color sampling crosshair" autoplay="" id="cameraVideo" muted="" playsinline=""></video><div aria-hidden="true" class="camera-crosshair"></div></div><div class="camera-actions"><button id="cameraStart" type="button">Start camera</button><button disabled="" id="cameraStop" type="button">Stop camera</button><button disabled="" id="cameraCapture" type="button">Capture reading</button></div><p class="muted camera-status" id="cameraStatus" role="status">Camera is off. Press Start camera to request access.</p><div class="camera-option"><input id="cameraLock" type="checkbox"/><label for="cameraLock">Lock exposure and white balance when supported</label></div><label for="cameraSample">Crosshair sample diameter: <output id="cameraSampleText">25</output> pixels</label><input id="cameraSample" max="75" min="5" step="2" type="range" value="25"/><p class="muted camera-note">The sample averages a circular area at the center of the camera image. Hold the phone steady and use consistent, diffuse lighting.</p></div><div class="camera-result"><strong id="cameraReadingTitle">Live reading</strong><div class="camera-numbers"><div class="camera-number"><span>L*</span><strong id="cameraL">—</strong></div><div class="camera-number"><span>a*</span><strong id="cameraA">—</strong></div><div class="camera-number"><span>b*</span><strong id="cameraB">—</strong></div></div><div aria-label="Measured color preview" class="camera-preview" id="cameraSwatch"></div><p class="muted camera-note" id="cameraRgb">RGB: —</p><button disabled="" id="cameraToMixed" type="button">Use as Mixed Color</button><button disabled="" id="cameraToPalette" type="button">Use As Palette Color</button><button disabled="" id="cameraToMatch" type="button">Use as Match Color</button><p id="cameraLockStatus" class="muted camera-note" role="status">Camera lock not yet checked.</p><p class="muted camera-note">These are estimated CIELAB D50 values converted from camera RGB—not calibrated colorimeter readings. Camera processing and illumination can change the result.</p></div></div>
+<section class="white-cal" aria-labelledby="whiteCalTitle"><h3 id="whiteCalTitle">White paint calibration · palette to canvas</h3>
+<p class="muted camera-note">Use the same opaque white paint at both locations. Keep lighting, exposure and angle consistent. For best results, include a white dab beside the test paint in each frame, freeze it, then tap each patch separately.</p>
+<div class="camera-actions"><button id="calFreeze" type="button" disabled>Freeze camera frame</button></div>
+<div class="frozen-view" id="calFrozenView" hidden><canvas id="calFrozenCanvas" aria-label="Frozen camera image: tap a paint or white sample"></canvas><span class="frozen-marker" id="calMarker" aria-hidden="true"></span></div>
+<p id="calFrozenHint" class="muted camera-note" hidden>Tap the center of the white or colored paint in this frozen image. The Lab reading above updates from the selected spot.</p>
+<div class="triplet">
+<div><label for="calPaletteL">Palette white L*</label><input id="calPaletteL" type="number" min="1" max="100" step="0.01" inputmode="decimal" placeholder="Not set"/></div>
+<div><label for="calCanvasL">Canvas white L*</label><input id="calCanvasL" type="number" min="1" max="100" step="0.01" inputmode="decimal" placeholder="Not set"/></div>
+</div>
+<div class="camera-actions"><button id="calSetPalette" type="button" disabled>Set palette white</button><button id="calSetCanvas" type="button" disabled>Set canvas white</button><button id="calClear" type="button">Clear calibration</button></div>
+<div class="cal-result" id="calResult" aria-live="polite">Set both white readings to calculate a correction.</div>
+<div class="camera-actions"><button id="calUseMixed" type="button" disabled>Use corrected canvas as Mixed Color</button></div>
+<p class="muted camera-note">Original camera readings and all existing transfer buttons remain uncorrected. Only the button above applies the canvas lightness correction. a* and b* remain unchanged. Recalibrate when the camera or light changes; white alone cannot correct all camera tone mapping.</p>
+</section><canvas height="120" hidden="" id="cameraSampler" width="120"></canvas></section><div class="grid wide color-grid"><section class="card"><h2>Mixed Color · your paint</h2><div class="triplet"><div><label for="mL">L* (0–100)</label><input id="mL" max="100" min="0" step="any" type="number" value="60"/></div><div><label for="ma">a*</label><input id="ma" step="any" type="number" value="15"/></div><div><label for="mb">b*</label><input id="mb" step="any" type="number" value="45"/></div></div><div class="swatch" id="ms"></div></section><section class="card"><h2>Palette Color</h2><div class="triplet"><div><label for="pL">L* (0–100)</label><input id="pL" max="100" min="0" step="any" type="number" placeholder="—"/></div><div><label for="pa">a*</label><input id="pa" step="any" type="number" placeholder="—"/></div><div><label for="pb">b*</label><input id="pb" step="any" type="number" placeholder="—"/></div></div><div class="swatch" id="ps" aria-label="Palette color preview"></div><p class="muted" id="paletteStatus" aria-live="polite">Capture a palette color or enter its Lab values.</p></section><section class="card"><h2>Match Color · target</h2><div class="triplet"><div><label for="tL">L* (0–100)</label><input id="tL" max="100" min="0" step="any" type="number" value="55"/></div><div><label for="ta">a*</label><input id="ta" step="any" type="number" value="25"/></div><div><label for="tb">b*</label><input id="tb" step="any" type="number" value="35"/></div></div><div class="swatch" id="ts"></div></section></div><section class="card wide map-card"><h2>a* / b* color-direction map</h2><canvas aria-label="CIELAB a star b star plane with target, mixed color, optional palette color and correction arrow" height="540" id="plane" role="img" width="540"></canvas><p class="muted">Horizontal: green ← a* → red. Vertical: blue ↓ b* ↑ yellow. The arrow points from your mixture to the target. The diamond marks your palette color when entered. The plot is a coordinate guide, not a calibrated gamut map.</p></section><section class="card wide"><h2>What needs to change?</h2><div class="metrics"><div class="metric"><span>Lightness difference ΔL*</span><strong id="dl"></strong><span id="ld"></span></div><div class="metric"><span>Chroma difference ΔC*</span><strong id="dc"></strong><span id="cd"></span></div><div class="metric"><span>Hue difference</span><strong id="dh"></strong><span id="hd"></span></div></div><p class="hint" id="summary"></p><p id="axes"></p></section><section class="card wide"><h2>Paint-mixing suggestions</h2><p class="muted"><strong>Your ten oil paints:</strong> Cerulean Blue, Ultramarine Blue, Cadmium Yellow, Alizarin Crimson, Burnt Sienna, Burnt Umber, Raw Umber, Titanium White, Viridian Green, and Yellow Ochre.</p><div id="suggestions"></div><p class="warning"><strong>Important:</strong> These are trial adjustments, not a pigment recipe. Paints mix subtractively and often shift hue, value, and chroma together. Test a small sample, compare, and iterate. Screen swatches are approximate and depend on color profiles.</p></section><section class="card wide" aria-labelledby="guideTitle"><h2 id="guideTitle">Mixing guidance · target versus wet oil paint</h2><p class="muted">Use the existing Match Color fields for your screen target (prefer direct Lab entry), and capture your wet palette mixture with the camera into Mixed Color. Palette Color is an optional separate reference and does not change the mixed-to-target calculation.</p><div class="metrics"><div class="metric"><span>Overall difference · ΔE76</span><strong id="mixDE">—</strong><span>Lower is closer</span></div><div class="metric"><span>Target hue / paint hue</span><strong id="mixHue">—</strong><span>CIELAB hue angle</span></div><div class="metric"><span>Target chroma / paint chroma</span><strong id="mixChroma">—</strong><span>Color strength (C*)</span></div></div><p class="hint" id="mixPlain" aria-live="polite"></p><p id="mixNumbers"></p><p id="mixPigment"></p><div class="camera-actions"><button type="button" id="mixRecord">Record current mixture</button><button type="button" id="mixClear">Clear mixing history</button></div><label for="mixNote">Pigment added / amount (optional, for the next recorded reading)</label><input id="mixNote" type="text" maxlength="120" placeholder="e.g. tiny amount of Yellow Ochre"><div id="mixHistory" class="muted" aria-live="polite">No mixing steps recorded yet.</div><p class="muted camera-note">ΔE76 is a simple distance in Lab, not a calibrated paint-match guarantee. Camera-derived Lab depends on lighting and processing. Pigment suggestions are experiments, not precise recipes; compare wet paint consistently and verify the dried result if that matters.</p></section><section class="card wide"><h2>Practical mixing loop</h2><ol><li>Measure both swatches under the same lighting and camera conditions.</li><li>Read the LAB correction and hue/chroma guidance together; choose one small pigment test.</li><li>Make one small, controlled pigment addition to a separate test portion.</li><li>Re-measure the sample and see whether the arrow becomes shorter.</li><li>Record each reading and pigment addition in the mixing history; repeat until the difference is acceptable.</li></ol><button id="swap">Swap target and mixture</button> <button id="reset">Restore example</button></section><section class="card wide"><h2>RGB → CIELAB converter</h2><p class="muted">Enter RGB values (0–255), then send the converted Lab values to any color box.</p><div class="triplet"><div><label for="rgbR">Red</label><input id="rgbR" max="255" min="0" type="number" value="180"/></div><div><label for="rgbG">Green</label><input id="rgbG" max="255" min="0" type="number" value="120"/></div><div><label for="rgbB">Blue</label><input id="rgbB" max="255" min="0" type="number" value="75"/></div></div><p aria-live="polite" id="rgbResult"></p><div class="swatch" id="rgbSwatch"></div><p><button id="toMixed" type="button">Use as Mixed Color</button> <button id="toPalette" type="button">Use As Palette Color</button> <button id="toMatch" type="button">Use as Match Color</button></p></section><footer>Uses CIELAB L*, a*, b*. Chroma C* = √(a*²+b*²); hue angle h° = atan2(b*,a*). Swatches are approximated via Lab → XYZ (D50) → sRGB, with out-of-gamut clipping. Color Study's Lab white point/profile may differ.</footer></main><script>
+const $=id=>document.getElementById(id), ids=['tL','ta','tb','mL','ma','mb'], paletteIds=['pL','pa','pb'];
+function lab2rgb(L,a,b){let fy=(L+16)/116,fx=fy+a/500,fz=fy-b/200;const f=t=>t**3>216/24389?t**3:(116*t-16)/(24389/27);let X=.96422*f(fx),Y=f(fy),Z=.82521*f(fz);let r=3.1338561*X-1.6168667*Y-.4906146*Z,g=-.9787684*X+1.9161415*Y+.0334540*Z,bl=.0719453*X-.2289914*Y+1.4052427*Z;let conv=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*Math.pow(Math.max(0,v),1/2.4)-.055)));return `rgb(${conv(r)},${conv(g)},${conv(bl)})`}
+function angle(a,b){return (Math.atan2(b,a)*180/Math.PI+360)%360}function signed(x){return (x>0?'+':'')+x.toFixed(1)}function direction(x,pos,neg,tol=1){return Math.abs(x)<tol?'nearly unchanged':x>0?pos:neg}
+function updatePalette(){
+ const values=paletteIds.map(id=>$(id).value.trim());
+ const valid=values.every(v=>v!==''&&Number.isFinite(Number(v)))&&Number(values[0])>=0&&Number(values[0])<=100;
+ if(!valid){
+  $('ps').style.background='';
+  $('paletteStatus').textContent=values.every(v=>v==='')?'Capture a palette color or enter its Lab values.':'Enter all three Lab values (L* 0–100).';
+  return null;
+ }
+ const palette=values.map(Number);
+ $('ps').style.background=lab2rgb(...palette);
+ $('paletteStatus').textContent='Palette reference · separate from the mixed-to-target correction.';
+ return palette;
+}
+function update(){const palette=updatePalette();let v=ids.map(id=>$(id).value.trim());if(v.some(x=>x===''||!Number.isFinite(Number(x))))return;v=v.map(Number);let [L,a,b,l,x,y]=v;L=Math.max(0,Math.min(100,L));l=Math.max(0,Math.min(100,l));$('ts').style.background=lab2rgb(L,a,b);$('ms').style.background=lab2rgb(l,x,y);let dL=L-l,da=a-x,db=b-y,ct=Math.hypot(a,b),cm=Math.hypot(x,y),dc=ct-cm,ht=angle(a,b),hm=angle(x,y),dh=((ht-hm+540)%360)-180;let reliable=ct>5&&cm>5;$('dl').textContent=signed(dL);$('ld').textContent=direction(dL,'Target is lighter','Target is darker',1.5);$('dc').textContent=signed(dc);$('cd').textContent=direction(dc,'Increase chroma','Reduce chroma',2);$('dh').textContent=reliable?signed(dh)+'°':'—';$('hd').textContent=reliable?direction(dh,'Rotate hue counterclockwise','Rotate hue clockwise',3):'Hue uncertain near neutral';$('axes').textContent=`Axis correction: Δa* ${signed(da)} (${direction(da,'toward red','toward green')}), Δb* ${signed(db)} (${direction(db,'toward yellow','toward blue')}). Target chroma ${ct.toFixed(1)}; mixed chroma ${cm.toFixed(1)}.`;$('summary').textContent=`Your mixture should become ${direction(dL,'lighter','darker',1.5)}, ${direction(dc,'more chromatic','less chromatic',2)}${reliable?`, with a hue rotation of ${Math.abs(dh).toFixed(1)}° ${dh>3?'counterclockwise':dh< -3?'clockwise':'(minimal)'}`:''}. Compare the two points and follow the arrow toward the target.`;
+updateMixingGuide({L,a,b,l,x,y,dL,da,db,ct,cm,dc,ht,hm,dh,reliable});let s=[];
+if(Math.abs(dL)>=1.5)s.push(dL>0?'LIGHTER: Test a small addition of Titanium White. White usually raises lightness but can reduce chroma and change the apparent hue; add incrementally and recheck.':'DARKER: Test a touch of Burnt Umber or Raw Umber; Ultramarine Blue can darken some mixtures while shifting them bluer. Avoid adding Titanium White.');
+if(Math.abs(da)>=2)s.push(da>0?'TOWARD RED (+a*): Test a tiny amount of Alizarin Crimson (cool red) or Burnt Sienna (warm reddish earth), depending on the target hue.':'TOWARD GREEN (−a*): Test a tiny amount of Viridian Green for a direct greenward shift. Alternatively, try Cerulean Blue with Cadmium Yellow if you need a different green hue.');
+if(Math.abs(db)>=2)s.push(db>0?'TOWARD YELLOW (+b*): Test a tiny addition of Cadmium Yellow; Yellow Ochre can provide a more muted yellow shift; Burnt Sienna can also warm some mixtures.':'TOWARD BLUE (−b*): Test Cerulean Blue for a greener blue shift or Ultramarine Blue for a more violet-leaning blue shift; Viridian Green may help when the target also needs to move greener.');
+if(Math.abs(dc)>=2)s.push(dc<0?'LOWER CHROMA: Test a trace of an appropriate opposing pigment or one of your earth colors (Burnt Sienna, Burnt Umber, Raw Umber). Titanium White may also lower chroma while lightening; choose based on the needed value and hue.':'HIGHER CHROMA: Favor the cleanest relevant pigment already on your palette (Cadmium Yellow, Alizarin Crimson, Cerulean Blue, Ultramarine Blue, or Viridian Green). You may need to remix a fresh portion if earth colors have dulled it.');
+if(!s.length)s.push('The measured colors are close in these coordinates. Test visually under consistent illumination before making another adjustment.');$('suggestions').innerHTML='<ul>'+s.map(t=>'<li>'+t+'</li>').join('')+'</ul><p class="muted">Try only one change at a time, then remeasure. Direction in Lab does not uniquely determine which tube color will work.</p>';
+let canvas=$('plane'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,p=52,range=Math.max(80,Math.ceil(Math.max(Math.abs(a),Math.abs(b),Math.abs(x),Math.abs(y),...(palette?[Math.abs(palette[1]),Math.abs(palette[2])]:[]))/20)*20+20),scale=(w-2*p)/(2*range),xx=z=>w/2+z*scale,yy=z=>h/2-z*scale;c.clearRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(0,0,w,h);for(let k=-range;k<=range;k+=20){c.strokeStyle=k===0?'#687b80':'#e4e9e8';c.lineWidth=k===0?2:1;c.beginPath();c.moveTo(xx(k),p);c.lineTo(xx(k),h-p);c.moveTo(p,yy(k));c.lineTo(w-p,yy(k));c.stroke()}c.fillStyle='#34454c';c.font='16px system-ui';c.fillText('← GREEN',10,h/2-10);c.fillText('RED →',w-80,h/2-10);c.fillText('YELLOW ↑',w/2+9,23);c.fillText('BLUE ↓',w/2+9,h-16);let ax=xx(x),ay=yy(y),bx=xx(a),by=yy(b);c.strokeStyle='#1f343d';c.lineWidth=4;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();let theta=Math.atan2(by-ay,bx-ax),head=14;c.beginPath();c.moveTo(bx,by);c.lineTo(bx-head*Math.cos(theta-.5),by-head*Math.sin(theta-.5));c.moveTo(bx,by);c.lineTo(bx-head*Math.cos(theta+.5),by-head*Math.sin(theta+.5));c.stroke();if(palette){
+ const [pl,pa,pb]=palette,px=xx(pa),py=yy(pb);
+ c.beginPath();c.moveTo(px,py-13);c.lineTo(px+13,py);c.lineTo(px,py+13);c.lineTo(px-13,py);c.closePath();
+ c.fillStyle=lab2rgb(pl,pa,pb);c.fill();c.strokeStyle='#17262a';c.lineWidth=2;c.stroke();
+ c.font='bold 15px system-ui';c.fillStyle='#14232a';
+ c.fillText('PALETTE',Math.min(w-90,Math.max(6,px-76)),Math.max(20,Math.min(h-10,py-17)));
+}
+for(let [px,py,color,name,off] of [[ax,ay,lab2rgb(l,x,y),'MIXED',-16],[bx,by,lab2rgb(L,a,b),'TARGET',19]]){c.beginPath();c.arc(px,py,10,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='#17262a';c.lineWidth=2;c.stroke();c.font='bold 15px system-ui';c.fillStyle='#14232a';c.fillText(name,Math.min(w-90,Math.max(6,px+12)),Math.max(20,Math.min(h-10,py+off)))} }
+[...ids,...paletteIds].forEach(id=>$(id).addEventListener('input',update));$('swap').addEventListener('click',()=>{for(let [i,j] of [[0,3],[1,4],[2,5]]){let q=$(ids[i]).value;$(ids[i]).value=$(ids[j]).value;$(ids[j]).value=q}update()});$('reset').addEventListener('click',()=>{[55,25,35,60,15,45].forEach((v,i)=>$(ids[i]).value=v);paletteIds.forEach(id=>$(id).value='');update()});update();
+
+// sRGB (D65) to CIELAB (D50), Bradford chromatic adaptation.
+function rgb2lab(r,g,b){
+ const lin=v=>{v=Math.max(0,Math.min(255,v))/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4};
+ const [R,G,B]=[r,g,b].map(lin);
+ const X=.4360747*R+.3850649*G+.1430804*B;
+ const Y=.2225045*R+.7168786*G+.0606169*B;
+ const Z=.0139322*R+.0971045*G+.7141733*B;
+ const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+ const fx=f(X/.96422),fy=f(Y),fz=f(Z/.82521);
+ return [116*fy-16,500*(fx-fy),200*(fy-fz)];
+}
+let converted=[0,0,0];
+function updateConverter(){
+ const inputs=['rgbR','rgbG','rgbB'].map(id=>$(id));
+ if(inputs.some(el=>el.value.trim()===''||!Number.isFinite(Number(el.value)))){$('rgbResult').textContent='Enter three RGB numbers between 0 and 255.';return;}
+ const rgb=inputs.map(el=>Math.round(Math.max(0,Math.min(255,Number(el.value)))));
+ converted=rgb2lab(...rgb);
+ $('rgbResult').textContent=`L* ${converted[0].toFixed(2)}   a* ${converted[1].toFixed(2)}   b* ${converted[2].toFixed(2)}`;
+ $('rgbSwatch').style.background=`rgb(${rgb.join(',')})`;
+}
+['rgbR','rgbG','rgbB'].forEach(id=>$(id).addEventListener('input',updateConverter));
+function applyConverted(prefix){updateConverter();if(['rgbR','rgbG','rgbB'].some(id=>$(id).value.trim()===''))return;
+ [prefix+'L',prefix+'a',prefix+'b'].forEach((id,i)=>$(id).value=converted[i].toFixed(2));update();}
+$('toMixed').addEventListener('click',()=>applyConverted('m'));
+$('toPalette').addEventListener('click',()=>applyConverted('p'));
+$('toMatch').addEventListener('click',()=>applyConverted('t'));
+updateConverter();
+
+
+// Integrated mixing workflow: reuses the existing target and mixture inputs.
+let mixHistory=[];
+function updateMixingGuide(v){
+ const {L,a,b,l,x,y,dL,da,db,ct,cm,dc,ht,hm,dh,reliable}=v;
+ const de=Math.hypot(dL,da,db);
+ $('mixDE').textContent=de.toFixed(1);
+ $('mixHue').textContent=(ct>5?ht.toFixed(1)+'°':'neutral')+' / '+(cm>5?hm.toFixed(1)+'°':'neutral');
+ $('mixChroma').textContent=ct.toFixed(1)+' / '+cm.toFixed(1);
+ const light=Math.abs(dL)<1.5?'about right in lightness':dL>0?'too dark':'too light';
+ const chroma=Math.abs(dc)<2?'about right in chroma':dc>0?'too muted (not chromatic enough)':'too strong (too chromatic)';
+ const hue=!reliable?'hue is uncertain because one color is near neutral':Math.abs(dh)<3?'hue is close':`hue needs to rotate ${Math.abs(dh).toFixed(1)}° ${dh>0?'counterclockwise':'clockwise'} toward the target`;
+ $('mixPlain').textContent=`Your wet mixture is ${light}; it is ${chroma}; ${hue}.`;
+ $('mixNumbers').textContent=`LAB correction (target minus mixture): ΔL* ${signed(dL)} (${direction(dL,'lighter','darker',1.5)}); Δa* ${signed(da)} (${direction(da,'toward red','toward green')}); Δb* ${signed(db)} (${direction(db,'toward yellow','toward blue')}).`;
+ const options=[];
+ if(dL>1.5)options.push('Titanium White may lighten, but can reduce chroma');
+ else if(dL< -1.5)options.push('Raw Umber or Burnt Umber may darken and mute');
+ if(da>2)options.push('Alizarin Crimson or Burnt Sienna may move redward');
+ else if(da< -2)options.push('Viridian Green may move greenward');
+ if(db>2)options.push('Cadmium Yellow or Yellow Ochre may move yellowward');
+ else if(db< -2)options.push('Cerulean Blue or Ultramarine Blue may move blueward');
+ if(dc< -2)options.push('an earth color or carefully chosen complementary pigment may reduce chroma');
+ if(dc>2)options.push('a cleaner, more chromatic pigment may help; a fresh mixture may be needed');
+ $('mixPigment').textContent=options.length?'Pigments to consider testing (choose ONE small adjustment, then remeasure): '+options.join('; ')+'.':'The coordinates are close. Compare visually before adjusting further.';
+}
+function renderMixHistory(){
+ const el=$('mixHistory');if(!mixHistory.length){el.textContent='No mixing steps recorded yet.';return;}
+ const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;margin-top:12px;font-size:14px';
+ const header=document.createElement('tr');for(const t of ['Step / pigment','L*','a*','b*','ΔE76']){const th=document.createElement('th');th.textContent=t;th.style.cssText='text-align:left;border-bottom:1px solid #aaa;padding:7px 4px';header.append(th)}table.append(header);
+ mixHistory.forEach((row,i)=>{const tr=document.createElement('tr');[`${i+1}. ${row.note}`,row.l.toFixed(1),row.a.toFixed(1),row.b.toFixed(1),row.de.toFixed(1)].forEach(t=>{const td=document.createElement('td');td.textContent=t;td.style.cssText='padding:7px 4px;border-bottom:1px solid #ddd;overflow-wrap:anywhere';tr.append(td)});table.append(tr)});
+ el.replaceChildren(table);
+}
+$('mixRecord').addEventListener('click',()=>{
+ const fields=['tL','ta','tb','mL','ma','mb'].map(id=>$(id).value.trim());if(fields.some(v=>v===''||!Number.isFinite(Number(v))))return;
+ const [L,a,b,l,x,y]=fields.map(Number);if(L<0||L>100||l<0||l>100)return;
+ mixHistory.push({l,a:x,b:y,de:Math.hypot(L-l,a-x,b-y),note:$('mixNote').value.trim()||'Reading'});
+ $('mixNote').value='';renderMixHistory();
+});
+$('mixClear').addEventListener('click',()=>{if(mixHistory.length&&confirm('Clear the mixing history?')){mixHistory=[];renderMixHistory()}});
+
+// White-paint calibration uses relative luminance, not an additive L* offset.
+function calLToY(L){return L>8?((L+16)/116)**3:L/(24389/27);}
+function calYToL(Y){return Y>216/24389?116*Math.cbrt(Y)-16:(24389/27)*Y;}
+function calCorrectL(L,paletteWhite,canvasWhite){
+ if(![L,paletteWhite,canvasWhite].every(Number.isFinite)||L<0||L>100||paletteWhite<=0||paletteWhite>100||canvasWhite<=0||canvasWhite>100)return null;
+ const gain=calLToY(paletteWhite)/calLToY(canvasWhite);
+ const corrected=calYToL(calLToY(L)*gain);
+ return Number.isFinite(corrected)?{gain,corrected}:null;
+}
+// Live camera color meter. Browser camera access requires a secure context (HTTPS or localhost).
+(()=>{
+ const video=$('cameraVideo'),canvas=$('cameraSampler'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+ let stream=null,frame=0,lastTime=0,live=null,captured=null,active=false,frozen=false,frozenPoint={x:.5,y:.5};
+ const frozenCanvas=$('calFrozenCanvas'),frozenCtx=frozenCanvas.getContext('2d',{willReadFrequently:true});
+ const lockStatus=message=>$('cameraLockStatus').textContent=message;
+ const whiteFlags={calPaletteL:'',calCanvasL:''};
+ function readWhite(id){const value=$(id).value.trim();return value===''?NaN:Number(value);}
+ function currentCalibration(){
+  const rgb=captured||live;
+  const pw=readWhite('calPaletteL'),cw=readWhite('calCanvasL');
+  if(!rgb)return null;
+  const lab=rgb2lab(...rgb),correction=calCorrectL(lab[0],pw,cw);
+  return correction?{lab,...correction}:null;
+ }
+ function updateCalibration(){
+  const pw=readWhite('calPaletteL'),cw=readWhite('calCanvasL');
+  const base=calCorrectL(50,pw,cw),reading=currentCalibration();
+  const warnings=Object.values(whiteFlags).filter(Boolean);
+  if((pw>=97||cw>=97)&&!warnings.length)warnings.push('White is very bright; check for clipping or glare.');
+  let message='';
+  if(!base)message='Set both valid white readings (greater than 0 and no more than 100).';
+  else if(!reading)message='Calibration ready. Relative luminance multiplier: '+base.gain.toFixed(3)+'×. Capture a canvas sample.';
+  else if(reading.corrected>100.005)message='Raw L* '+fmt(reading.lab[0])+' · predicted L* '+fmt(reading.corrected)+' (out of range; retake whites and sample).';
+  else message='Raw L* '+fmt(reading.lab[0])+' → corrected canvas L* '+fmt(Math.min(100,reading.corrected))+' · luminance factor '+reading.gain.toFixed(3)+'×.';
+  $('calResult').textContent=message+(warnings.length?' '+warnings.join(' '):'');
+  $('calUseMixed').disabled=!captured||!reading||reading.corrected>100.005;
+  $('calFreeze').disabled=!active&&!frozen;
+  $('calSetPalette').disabled=!(frozen?captured:active&&live);
+  $('calSetCanvas').disabled=!(frozen?captured:active&&live);
+ }
+ function resetFrozen(){
+  frozen=false;$('calFrozenView').hidden=true;$('calFrozenHint').hidden=true;
+  $('calFreeze').textContent='Freeze camera frame';
+ }
+ function selectFrozen(x,y){
+  if(!frozen)return;
+  const w=frozenCanvas.width,h=frozenCanvas.height;
+  frozenPoint={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};
+  const rgb=sampleAt(frozenCanvas,w,h,frozenPoint.x*w,frozenPoint.y*h);
+  if(!rgb)return;
+  $('calMarker').style.left=(frozenPoint.x*100)+'%';$('calMarker').style.top=(frozenPoint.y*100)+'%';
+  captured=rgb;showReading(captured);$('cameraReadingTitle').textContent='Frozen frame · selected reading';setButtons();
+ }
+ function setWhite(id){
+  if(!frozen&&active)sample();
+  const rgb=frozen?captured:live;
+  if(!rgb)return;
+  const lab=rgb2lab(...rgb);
+  if(lab[0]<=0||Math.max(...rgb)>=254){
+   status('White reference rejected: too dark or a channel is near clipping. Avoid glare and retake.');return;
+  }
+  $(id).value=fmt(lab[0]);
+  whiteFlags[id]=lab[0]<40?'White reference is unusually dark; verify placement and lighting.':'';
+  captured=[...rgb];showReading(captured);$('cameraReadingTitle').textContent=frozen?'Frozen frame · white selected':'Captured white reading';
+  status((id==='calPaletteL'?'Palette':'Canvas')+' white reference recorded.');setButtons();
+ }
+ const status=message=>$('cameraStatus').textContent=message;
+ const fmt=n=>n.toFixed(2);
+ const setButtons=()=>{
+  $('cameraStart').disabled=active;$('cameraStop').disabled=!active;
+  $('cameraCapture').disabled=frozen?!captured:!active||!live;
+  $('cameraToMixed').disabled=!captured;$('cameraToPalette').disabled=!captured;$('cameraToMatch').disabled=!captured;updateCalibration();
+ };
+ function showReading(data){
+  if(!data)return;
+  const lab=rgb2lab(...data);
+  $('cameraL').textContent=fmt(lab[0]);$('cameraA').textContent=fmt(lab[1]);$('cameraB').textContent=fmt(lab[2]);
+  $('cameraRgb').textContent='RGB: '+data.join(', ');
+  $('cameraSwatch').style.background=`rgb(${data.join(',')})`;
+ }
+ function sampleAt(source,w,h,cx,cy){
+  const d=Number($('cameraSample').value);
+  const radius=Math.min(d/2,w/2,h/2),side=Math.max(1,Math.ceil(radius*2));
+  canvas.width=side;canvas.height=side;
+  const sx=Math.max(0,Math.min(w-side,cx-side/2)),sy=Math.max(0,Math.min(h-side,cy-side/2));
+  ctx.drawImage(source,sx,sy,side,side,0,0,side,side);
+  const pix=ctx.getImageData(0,0,side,side).data;
+  let sums=[0,0,0],count=0;
+  for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+   if((x+.5-side/2)**2+(y+.5-side/2)**2>radius*radius)continue;
+   const i=(y*side+x)*4;if(pix[i+3]<255)continue;
+   sums[0]+=pix[i];sums[1]+=pix[i+1];sums[2]+=pix[i+2];count++;
+  }
+  return count?sums.map(n=>Math.round(n/count)):null;
+ }
+ function sample(){
+  if(!active||frozen||video.readyState<2||!video.videoWidth)return;
+  const w=video.videoWidth,h=video.videoHeight;
+  const rgb=sampleAt(video,w,h,w/2,h/2);
+  if(rgb){live=rgb;if(!captured)showReading(live);setButtons();}
+ }
+ function tick(time){
+  if(!active)return;
+  if(time-lastTime>120){lastTime=time;try{sample()}catch(e){status('Unable to read camera pixels: '+e.message);stop();return;}}
+  frame=requestAnimationFrame(tick);
+ }
+ async function lockCamera(){
+  if(!stream)return;
+  const track=stream.getVideoTracks()[0];if(!track?.applyConstraints){lockStatus('Camera lock unavailable: browser exposes no constraint API.');return;}
+  const caps=track.getCapabilities?.()||{},advanced={};
+  if(Array.isArray(caps.exposureMode)&&caps.exposureMode.includes('manual'))advanced.exposureMode='manual';
+  if(Array.isArray(caps.whiteBalanceMode)&&caps.whiteBalanceMode.includes('manual'))advanced.whiteBalanceMode='manual';
+  if(!Object.keys(advanced).length){lockStatus('Lock NOT confirmed: browser does not expose manual exposure or white-balance modes.');return;}
+  try{
+   await track.applyConstraints({advanced:[advanced]});
+   const settings=track.getSettings?.()||{};
+   const exposure=settings.exposureMode==='manual',wb=settings.whiteBalanceMode==='manual';
+   lockStatus('Exposure: '+(exposure?'manual mode reported':'lock not confirmed')+' · White balance: '+(wb?'manual mode reported':'lock not confirmed')+'. Manual mode alone does not guarantee constant exposure values.');
+  }catch(e){lockStatus('Camera lock could not be applied on this device.');}
+ }
+ function stop(){
+  active=false;cancelAnimationFrame(frame);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  video.srcObject=null;live=null;lockStatus('Camera stopped. Lock must be checked on restart.');setButtons();
+ }
+ $('cameraStart').addEventListener('click',async()=>{
+  if(!navigator.mediaDevices?.getUserMedia){status('Camera unavailable. Open this page over HTTPS (or localhost) in a supported browser, and allow camera access.');return;}
+  $('cameraStart').disabled=true;status('Requesting camera permission…');
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+   video.srcObject=stream;await video.play();active=true;lastTime=0;captured=null;resetFrozen();lockStatus('Exposure lock not requested.');
+   $('cameraReadingTitle').textContent='Live reading';status('Camera running. Center the crosshair over the color.');
+   setButtons();frame=requestAnimationFrame(tick);
+   if($('cameraLock').checked)await lockCamera();
+   stream.getVideoTracks()[0].addEventListener('ended',()=>{if(active){stop();status('Camera stream ended.')}});
+  }catch(e){stop();status('Could not start camera ('+(e.name||'error')+'). Allow camera permission and use HTTPS or localhost.');}
+  finally{setButtons();}
+ });
+ $('cameraStop').addEventListener('click',()=>{stop();status('Camera stopped. Captured reading remains available if you made one.');});
+ $('cameraCapture').addEventListener('click',()=>{
+  if(frozen){if(captured){status('Frozen frame reading selected.');setButtons();}return;}sample();if(!live)return;captured=[...live];showReading(captured);
+  $('cameraReadingTitle').textContent='Captured reading';status('Reading captured. Send it to any color field, or capture again.');setButtons();
+ });
+ $('cameraLock').addEventListener('change',()=>{
+  if(!active)return;
+  if($('cameraLock').checked)lockCamera();
+  else lockStatus('Lock option off. Some cameras may retain manual settings until restarted.');
+ });
+ $('cameraSample').addEventListener('input',()=>{$('cameraSampleText').textContent=$('cameraSample').value;if(frozen)selectFrozen(frozenPoint.x,frozenPoint.y);});
+ $('calFreeze').addEventListener('click',()=>{
+  if(frozen){resetFrozen();captured=null;live=null;if(active){sample();$('cameraReadingTitle').textContent='Live reading';status('Live camera resumed.');}else{$('cameraReadingTitle').textContent='Camera off';status('Start the camera to make another reading.');}if(live)showReading(live);else{['cameraL','cameraA','cameraB'].forEach(id=>$(id).textContent='—');$('cameraRgb').textContent='RGB: —';$('cameraSwatch').style.background='';}setButtons();return;}
+  if(!active||video.readyState<2||!video.videoWidth)return;
+  frozenCanvas.width=video.videoWidth;frozenCanvas.height=video.videoHeight;
+  frozenCtx.drawImage(video,0,0);frozen=true;$('calFrozenView').hidden=false;$('calFrozenHint').hidden=false;
+  $('calFreeze').textContent='Resume live camera';selectFrozen(.5,.5);status('Frame frozen. Tap a white or paint patch in the image.');
+ });
+ frozenCanvas.addEventListener('click',e=>{const r=frozenCanvas.getBoundingClientRect();if(r.width&&r.height)selectFrozen((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);});
+ $('calSetPalette').addEventListener('click',()=>setWhite('calPaletteL'));
+ $('calSetCanvas').addEventListener('click',()=>setWhite('calCanvasL'));
+ ['calPaletteL','calCanvasL'].forEach(id=>$(id).addEventListener('input',()=>{whiteFlags[id]='';updateCalibration();}));
+ $('calClear').addEventListener('click',()=>{['calPaletteL','calCanvasL'].forEach(id=>{$(id).value='';whiteFlags[id]='';});updateCalibration();status('White calibration cleared.');});
+ $('calUseMixed').addEventListener('click',()=>{
+  const reading=currentCalibration();if(!captured||!reading||reading.corrected>100.005)return;
+  const lab=[Math.min(100,reading.corrected),reading.lab[1],reading.lab[2]];
+  ['mL','ma','mb'].forEach((id,i)=>$(id).value=fmt(lab[i]));update();
+  status('Corrected canvas L* '+fmt(lab[0])+' sent to Mixed Color. a* and b* unchanged.');
+ });
+ function transfer(prefix){if(!captured)return;const lab=rgb2lab(...captured);[prefix+'L',prefix+'a',prefix+'b'].forEach((id,i)=>$(id).value=fmt(lab[i]));update();status('Captured color sent to '+({m:'Mixed Color',p:'Palette Color',t:'Match Color'}[prefix])+'.');}
+ $('cameraToMixed').addEventListener('click',()=>transfer('m'));
+ $('cameraToPalette').addEventListener('click',()=>transfer('p'));
+ $('cameraToMatch').addEventListener('click',()=>transfer('t'));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stop();status('Camera stopped when the page was hidden. Restart it when ready.');}});
+ window.addEventListener('pagehide',stop);setButtons();
+})();
+</script></body></html>
